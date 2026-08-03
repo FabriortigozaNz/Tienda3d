@@ -1,0 +1,309 @@
+/* ─────────────────────────────────────────
+   NUEVOS ESTILOS PROFESIONALES PARA EL CARRITO
+───────────────────────────────────────── */
+
+.carrito-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45); /* Oscurecemos un poco más el fondo */
+  backdrop-filter: blur(5px); /* Desenfoque más pronunciado */
+  z-index: 9998;
+}
+
+.carrito-slide {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 440px; /* Aumentamos el ancho total para más "aire" */
+  background: rgba(255, 255, 255, 0.9); /* Más opacidad en el cristal */
+  backdrop-filter: blur(20px); /* Desenfoque intenso */
+  z-index: 9999;
+  box-shadow: -15px 0 40px rgba(0, 0, 0, 0.08); /* Sombra más suave y extendida */
+  border-left: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.carrito-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* 1. HEADER: Mucho más espaciado y limpio */
+.carrito-header {
+  padding: 40px 32px 24px; /* Aumentamos el colchón de espacio */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.header-top h2 {
+font-size: 1.4rem; /* Un pelín más pequeño para que sea sutil */
+  font-weight: 500;   /* Menos grosor para un look más "clean" */
+  color: #1a1a1a;
+  letter-spacing: 0.05em; /* Un poco de espacio entre letras */
+  text-transform: uppercase; /* Opcional: en mayúsculas queda muy minimalista */
+}
+
+.btn-cerrar {
+  background: rgba(0,0,0,0.03); /* Un círculo sutil de fondo */
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #666;
+  transition: all 0.2s ease;
+}
+
+.btn-cerrar:hover {
+  background: rgba(255, 68, 68, 0.1);
+  color: #ff4444;
+}
+
+.items-count {
+  font-size: 0.9rem;
+  color: #777;
+  font-weight: 500;
+}
+
+/* 2. BODY: Lista de productos más clara */
+.carrito-body {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 32px; /* Más espacio en los laterales */
+}
+
+.carrito-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.carrito-item {
+  display: flex;
+  gap: 20px; /* Más separación entre imagen y texto */
+  margin-bottom: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+  align-items: center; /* Centramos verticalmente para mayor limpieza */
+}
+
+.item-img-container {
+  width: 90px; /* Imagen un poco más grande */
+  height: 90px;
+  background: #fff; /* Fondo blanco puro para la imagen */
+  border-radius: 16px; /* Bordes más redondeados */
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03); /* Sombra suave para la imagen */
+  border: 1px solid rgba(0,0,0,0.02);
+}
+
+.item-img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.carrito-item:hover .item-img-container img {
+  transform: scale(1.05); /* Efecto zoom suave */
+}
+
+.item-detalles {
+  flex: 1; /* Ocupa el espacio restante */
+}
+
+.item-detalles h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+
+.item-precio {
+  font-weight: 700;
+  color: #333;
+  font-size: 1.05rem;
+  margin-bottom: 16px;
+}
+
+/* 3. MEJORA CRÍTICA: Selectores de cantidad modernos y grandes */
+.item-acciones {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Separamos el selector del icono de basura */
+  margin-top: 10px;
+}
+
+.selector-cantidad {
+  display: flex;
+  align-items: center;
+  background: white; /* Contenedor blanco para el selector */
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 50px; /* Bordes de cápsula */
+  padding: 4px;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.selector-cantidad button {
+  width: 32px; /* Botones más grandes */
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #f5f5f5; /* Fondo gris suave por defecto */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #333;
+  transition: all 0.2s ease;
+}
+
+.selector-cantidad button:hover {
+  background: #1a1a1a; /* Cambiamos a negro en hover */
+  color: white;
+}
+
+.selector-cantidad button:active {
+  transform: scale(0.9);
+}
+
+.selector-cantidad span {
+  padding: 0 16px; /* Más espacio para el número */
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.btn-eliminar {
+  background: none;
+  border: none;
+  color: #ff4444;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s, transform 0.2s;
+  padding: 8px; /* Un poco más de área de clic */
+}
+
+.btn-eliminar:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* 4. FOOTER: Fijo, con gradiente y mucho espacio */
+.carrito-footer {
+  padding: 32px; /* Más espacio para respirar */
+  background: white;
+  border-top: 1px solid rgba(0,0,0,0.04);
+  box-shadow: 0 -15px 30px rgba(0, 0, 0, 0.02);
+}
+
+.total-container {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  align-items: center;
+}
+
+.total-label {
+  color: #666;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.total-monto {
+  font-size: 1.6rem; /* Total más grande */
+  font-weight: 800;
+  color: #1a1a1a;
+  letter-spacing: -0.03em;
+}
+
+.btn-finalizar {
+  width: 100%;
+  padding: 18px; /* Botón más alto para mayor jerarquía */
+  border-radius: 16px; /* Bordes más curvos */
+  border: none;
+  /* Gradiente moderno y vibrante inspirado en la marca */
+  background: linear-gradient(135deg, #1d9d59, #147a46); 
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  margin-bottom: 16px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px rgba(29, 157, 89, 0.2);
+}
+
+.btn-finalizar:hover {
+  transform: translateY(-3px); /* Efecto de levitación */
+  box-shadow: 0 8px 25px rgba(29, 157, 89, 0.3);
+}
+
+.btn-seguir {
+  width: 100%;
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s;
+  letter-spacing: 0.02em;
+}
+
+.btn-seguir:hover {
+  color: #1a1a1a;
+}
+
+.carrito-vacio {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px;
+  /* Espacio entre el icono, el texto y el botón */
+  gap: 20px; 
+}
+
+.carrito-vacio p {
+  color: #888;
+  font-size: 1.1rem;
+  margin-bottom: 20px; /* Empuja el botón un poco más */
+}
+
+/* El botón de Explorar */
+.btn-volver {
+  margin-top: 20px; /* Espacio extra arriba del botón */
+  background: #1a1a1a;
+  color: white;
+  border: none;
+  padding: 14px 28px; /* Más grande para que sea fácil de tocar */
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.btn-volver:hover {
+  background: var(--color-accent, #1d9d59); /* Cambia al verde de tu marca al pasar el mouse */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}

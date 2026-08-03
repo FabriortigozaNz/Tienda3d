@@ -1,0 +1,117 @@
+.productos-page {
+  padding-top: 80px; /* Espacio para el Navbar */
+  background-color: #fafafa;
+  min-height: 100vh;
+}
+
+/* Header del Catálogo */
+.productos-header {
+  padding: 80px 24px 40px;
+  background: white;
+  text-align: center;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.header-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.productos-header .subtitle {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #888;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.titulo-principal {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.titulo-principal .thin {
+  font-weight: 300;
+  font-style: italic;
+}
+
+.header-line {
+  width: 60px;
+  height: 4px;
+  background: #1d9d59; /* Tu color verde */
+  margin: 30px auto 0;
+  border-radius: 2px;
+}
+
+/* Contenedor y Toolbar */
+.productos-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 24px 100px;
+}
+
+.catalog-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.filter-group {
+  display: flex;
+  gap: 10px;
+}
+
+.filter-btn {
+  background: none;
+  border: 1px solid #eee;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #666;
+}
+
+.filter-btn:hover, .filter-btn.active {
+  background: #1a1a1a;
+  color: white;
+  border-color: #1a1a1a;
+}
+
+.results-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #999;
+  font-size: 0.9rem;
+}
+
+/* Grid Ajustado */
+.productos-grid {
+  display: grid;
+  /* Ajustamos el tamaño para que las tarjetas no se vean gigantes ni diminutas */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+  justify-items: center;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .titulo-principal {
+    font-size: 2.5rem;
+  }
+  
+  .catalog-toolbar {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+  }
+}

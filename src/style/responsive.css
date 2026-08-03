@@ -1,0 +1,82 @@
+/* ---------------------------
+   GLOBAL STYLES & RESET
+---------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Helvetica', sans-serif;
+  background-color: #fff;
+  color: #1a1a1a;
+  line-height: 1.6;
+}
+
+/* Enlaces por defecto */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Botones */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+/* Imágenes */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+
+/* ---------------------------
+   MEDIA QUERIES RESPONSIVAS
+---------------------------- */
+
+/* Dispositivos pequeños (celulares) */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  p {
+    font-size: 1rem;
+  }
+
+  .contenedor, .login-container, .login-box {
+    padding: 1rem !important;
+    flex-direction: column !important;
+  }
+
+  .productos-grid {
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .tarjeta-producto {
+    width: 100% !important;
+  }
+
+  .banner-image {
+    height: 200px;
+  }
+
+  .nav-menu {
+    width: 100%;
+    right: 0;
+  }
+
+  .carrito-slide {
+    width: 100%;
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,46 @@
+.payment-status {
+  max-width: 500px;
+  margin: 80px auto;
+  padding: 30px;
+  text-align: center;
+  border-radius: 12px;
+  color: #333;
+  background-color: #fff;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.payment-status h2 {
+  margin-bottom: 15px;
+}
+
+.payment-status.success {
+  border-top: 6px solid #2ecc71;
+}
+
+.payment-status.failure {
+  border-top: 6px solid #e74c3c;
+}
+
+.payment-status.pending {
+  border-top: 6px solid #f1c40f;
+}
+
+.payment-details {
+  margin: 20px 0;
+  text-align: left;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #3483fa;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #2968c8;
+}

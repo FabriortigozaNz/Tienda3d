@@ -1,0 +1,208 @@
+.checkout-email-container {
+  min-height: 100vh;
+  background: #f9fafb; /* bg-gray-50 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.checkout-email-card-wrapper {
+  max-width: 400px;
+  width: 100%;
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  color: #4b5563; /* text-gray-600 */
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+  transition: color 0.2s;
+}
+.back-button:hover {
+  color: #1f2937; /* text-gray-800 */
+}
+
+.checkout-card {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  padding: 2rem;
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.mail-icon-wrapper {
+  margin: 0 auto 1rem auto;
+  width: 64px;
+  height: 64px;
+  background: #fff7ed; /* bg-orange-100 */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mail-icon {
+  width: 32px;
+  height: 32px;
+  color: #ea580c; /* text-orange-600 */
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #111827; /* text-gray-900 */
+  margin-bottom: 0.5rem;
+}
+
+.card-subtitle {
+  color: #4b5563; /* text-gray-600 */
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.highlight {
+  font-weight: 600;
+}
+
+.email-input-wrapper {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.email-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d5db; /* border-gray-300 */
+  border-radius: 0.5rem;
+  text-align: center;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.email-input:focus {
+  border-color: #fdba74; /* orange-200 */
+  box-shadow: 0 0 0 2px #fed7aa; /* focus ring */
+}
+
+.email-input.invalid {
+  border-color: #fca5a5; /* red-300 */
+  box-shadow: 0 0 0 2px #fecaca;
+}
+
+.email-input.valid {
+  border-color: #86efac; /* green-300 */
+  box-shadow: 0 0 0 2px #bbf7d0;
+}
+
+.email-status {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  font-size: 0.75rem;
+  border-radius: 50%;
+  background: #fca5a5;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-valid {
+  background: #22c55e; /* green-500 */
+}
+
+.continue-button {
+  width: 100%;
+  padding: 0.75rem;
+  font-weight: 600;
+  color: white;
+  background: #ea580c; /* orange-600 */
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.continue-button:hover {
+  background: #c2410c; /* orange-700 */
+}
+
+.continue-button.disabled {
+  background: #d1d5db; /* gray-300 */
+  cursor: not-allowed;
+}
+
+.benefits-section {
+  margin-top: 2rem;
+  background: #f9fafb;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+.benefits-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0 0;
+}
+
+.benefits-section li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.benefit-icon {
+  width: 16px;
+  height: 16px;
+  color: #f97316; /* orange-500 */
+  margin-right: 0.5rem;
+}
+
+.security-info {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.security-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 0.25rem;
+}
+
+.back-to-cart {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.back-link {
+  background: none;
+  border: none;
+  color: #ea580c; /* orange-600 */
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: #c2410c; /* orange-700 */
+}
