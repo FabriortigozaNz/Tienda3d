@@ -11,7 +11,11 @@ import { webhookRouter } from "../routes/webhookRouter";
 import rateLimit from "express-rate-limit";
 import shippingRoutes from "../routes/shippingRoutes";
 
-process.loadEnvFile();
+try {
+  process.loadEnvFile();
+} catch (error) {
+  console.log("ℹ️ No se encontró .env local, se usan las variables de entorno del sistema.");
+}
 
 const PORT = process.env.PORT || 3000;
 
