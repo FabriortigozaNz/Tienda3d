@@ -3,7 +3,11 @@ import { Auth } from "../models/authModel"
 import bcrypt from "bcryptjs"
 import jwt from "jsonwebtoken"
 
-process.loadEnvFile()
+try {
+  process.loadEnvFile();
+} catch (error) {
+  console.log("ℹ️ No se encontró .env local, se usan las variables de entorno del sistema.");
+}
 
 // OBTENER USUARIOS
 const getUsers = async (req: Request, res: Response): Promise<any> => {

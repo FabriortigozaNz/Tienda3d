@@ -11,7 +11,15 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.connectDb = void 0;
 const mongoose_1 = require("mongoose");
-process.loadEnvFile();
+
+
+try {
+  process.loadEnvFile();
+} catch (error) {
+  console.log("ℹ️ No se encontró .env local, se usan las variables de entorno del sistema.");
+}
+
+
 const URI_DB = process.env.URI_DB || "mongodb://localhost:27017/Productos";
 const connectDb = () => __awaiter(void 0, void 0, void 0, function* () {
     try {

@@ -16,8 +16,17 @@ exports.login = exports.register = exports.getUsers = void 0;
 const authModel_1 = require("../models/authModel");
 const bcryptjs_1 = __importDefault(require("bcryptjs"));
 const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
-process.loadEnvFile();
+
+try {
+  process.loadEnvFile();
+} catch (error) {
+  console.log("ℹ️ No se encontró .env local, se usan las variables de entorno del sistema.");
+}
+
+
+
 // OBTENER USUARIOS
+
 const getUsers = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         const users = yield authModel_1.Auth.find({}, { password: 0 });
