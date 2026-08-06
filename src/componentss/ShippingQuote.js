@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { API_URL } from "../config";
 
 export default function ShippingQuote({ 
   weight, 
@@ -37,7 +38,8 @@ export default function ShippingQuote({
     try {
       console.log("🚀 Frontend disparando fetch directo al backend...");
       
-      const response = await fetch("http://localhost:3000/api/shipping/quote", {
+      
+        const response = await fetch(`${API_URL}/shipping/quote`,{
         method: "POST",
         headers: {
           "Content-Type": "application/json",

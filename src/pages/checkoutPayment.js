@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { API_URL } from "../config";
 import "./checkoutPayment.css";
 
 const CheckoutPayment = () => {
@@ -7,10 +8,6 @@ const CheckoutPayment = () => {
   const location = useLocation();
   const { orderId } = location.state || {};
 
-  // 🔧 TODO antes de deployar: mover a variable de entorno real
-  // (ej. import.meta.env.VITE_API_URL en Vite, o process.env.REACT_APP_API_URL en CRA).
-  // El chequeo "if (!API_URL)" de abajo nunca se dispara mientras esto siga hardcodeado.
-  const API_URL = "http://localhost:3000/api";
   console.log("API_URL:", API_URL);
 
   useEffect(() => {

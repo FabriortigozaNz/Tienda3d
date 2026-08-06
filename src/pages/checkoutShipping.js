@@ -4,6 +4,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../pages/AuthContext";
 import { useCarrito } from "../context/Carrito";
 import ShippingQuote from "../componentss/ShippingQuote";
+import { API_URL } from "../config";
 import "./checkoutShipping.css";
 
 const CheckoutShipping = () => {

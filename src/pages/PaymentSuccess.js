@@ -31,7 +31,7 @@ function PaymentSuccess() {
       return;
     }
 
-    fetch(`http://localhost:3000/api/orders/status/${externalReference}`)
+     fetch(`${API_URL}/orders/status/${externalReference}`)
       .then((res) => res.json())
       .then((data) => {
         if (data.success) {

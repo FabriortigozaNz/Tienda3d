@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../pages/AuthContext";
+import { API_URL } from "../config";
 import "./adminOrders.css";
 
 const AdminOrders = () => {
@@ -16,7 +17,7 @@ const AdminOrders = () => {
 
     const fetchOrders = async () => {
       try {
-        const response = await fetch("http://localhost:3000/api/orders", {
+        const response = await fetch(`${API_URL}/orders`, {
           method: "GET",
           headers: {
             "Content-Type": "application/json",

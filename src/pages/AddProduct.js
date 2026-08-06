@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../pages/AuthContext";
+import { API_URL } from "../config";
 import "./addproduct.css"; 
 
 const AddProduct = () => {
@@ -57,7 +58,7 @@ const AddProduct = () => {
     formData.append("length", length.toString());
 
     try {
-      const response = await fetch(`http://localhost:3000/api/products`, {
+      const response = await fetch(`${API_URL}/products`, {
         method: "POST",
         headers: {
           authorization: `Bearer ${token}`,

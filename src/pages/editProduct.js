@@ -1,5 +1,7 @@
 import { useState } from "react"
 import { useAuth } from "../pages/AuthContext"
+import { API_URL } from "../config"
+
 
 const EditProduct = ({ product, onSuccess }) => { // Recibir producto como prop
   const { token } = useAuth()
@@ -37,7 +39,7 @@ const EditProduct = ({ product, onSuccess }) => { // Recibir producto como prop
     if (newImage) formData.append("imagen", newImage)
 
     try {
-      const response = await fetch(`http://localhost:3000/api/products/${product._id}`, {
+      const response = await fetch(`${API_URL}/products/${product._id}`, {
         method: "PATCH",
         headers: {
           authorization: `Bearer ${token}`,
