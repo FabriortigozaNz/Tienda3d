@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { useCarrito } from "../context/Carrito";
+import { API_URL } from "../config";
 
 import "./paymentStatus.css";
 
