@@ -1,9 +1,8 @@
 import { useState } from "react"
 import { Navigate } from "react-router-dom"
 import { useAuth } from "../pages/AuthContext"
-import AddProduct from "./AddProduct"  // Nuevo componente
-import EditProduct from "../pages/editProduct"
-import ProductList from "./ProductList" // Nuevo componente
+import AddProduct from "./AddProduct"  
+import ProductList from "./ProductList" 
 import AdminOrders from "./AdminOrders";
 import './Dashboard.css';
 
