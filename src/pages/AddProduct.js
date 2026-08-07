@@ -6,6 +6,7 @@ import "./addproduct.css";
 
 const AddProduct = () => {
   const { token } = useAuth();
+  const navigate = useNavigate();
 
   const [name, setName] = useState("");
   const [price, setPrice] = useState(0);
