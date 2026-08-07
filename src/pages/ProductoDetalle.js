@@ -48,7 +48,7 @@ function ProductoDetalle() {
         setCantidad(1);
         
 
-        const rel = await fetch(`${API_URL}/api/products?category=${data.data.category}`);
+        const rel = await fetch(`${API_URL}/products?category=${data.data.category}`);
         const relData = await rel.json();
         setProductosRelacionados(relData.data.filter((p) => p._id !== id));
       } catch (e) {

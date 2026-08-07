@@ -1,11 +1,9 @@
 import { useState, useEffect } from "react"
-import { useAuth } from "../pages/AuthContext"
 import EditProduct from "../pages/editProduct"
 import DeleteProductModal from "../pages/DeleteProductModal" 
 import { API_URL } from "../config";
 
 const ProductList = () => {
-  const { token } = useAuth();
   const [products, setProducts] = useState([]);
   const [editingProduct, setEditingProduct] = useState(null);
   const [productToDelete, setProductToDelete] = useState(null);
@@ -18,7 +16,9 @@ const ProductList = () => {
 
   const fetchProducts = async () => {
     try {
-      const response = await fetch(`${API_URL}/api/products`,)
+      // 🔧 API_URL ya incluye "/api" (ver config.js) — estaba duplicado acá
+      // y en producción esto siempre iba a dar 404.
+      const response = await fetch(`${API_URL}/products`)
 
       if (!response.ok) {
         throw new Error(`Error HTTP: ${response.status}`);
@@ -82,7 +82,12 @@ const ProductList = () => {
   return (
     <div>
       <h2>Lista de Productos</h2>
-      
+
+      {/* 🔧 Antes "error" se guardaba pero nunca se mostraba */}
+      {error && (
+        <p style={{ color: "red" }}>⚠️ No se pudieron cargar los productos: {error}</p>
+      )}
+
       {products.length === 0 ? (
         <p>No hay productos disponibles.</p>
       ) : (

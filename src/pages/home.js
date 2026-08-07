@@ -116,7 +116,7 @@ function Home() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-  fetch(`${API_URL}/api/products`)
+  fetch(`${API_URL}/products`)
     .then((res) => {
       if (!res.ok) throw new Error('Error al obtener productos');
       return res.json();

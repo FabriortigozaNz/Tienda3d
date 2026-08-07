@@ -11,7 +11,7 @@ function Productos() {
 
   useEffect(() => {
     const token = localStorage.getItem("token");
-    fetch(`${API_URL}/api/products`, {
+    fetch(`${API_URL}/products`, {
       headers: { 'Authorization': `Bearer ${token}` }
     })
       .then((res) => {
@@ -27,7 +27,7 @@ function Productos() {
         setLoading(false);
       });
   }, []);
-  
+
    if (loading) {
     return <p>Cargando productos...</p>;
   }

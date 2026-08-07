@@ -12,7 +12,7 @@ const DeleteProductModal = ({ product, onClose, onSuccess }) => {
     setError("")
 
     try {
-      const response = await fetch(`${API_URL}/api/products/${product._id}`, {
+      const response = await fetch(`${API_URL}/products/${product._id}`, {
         method: "DELETE",
         headers: {
           authorization: `Bearer ${token}`,

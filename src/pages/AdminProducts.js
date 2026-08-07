@@ -10,7 +10,7 @@ const AdminProducts = () => {
 
   // Traer tus productos de la API al cargar la página
   useEffect(() => {
-    fetch(`${API_URL}/api/products`)
+    fetch(`${API_URL}/products`)
       .then(res => res.json())
       .then(data => setProducts(data.data || data))
       .catch(err => console.error(err))

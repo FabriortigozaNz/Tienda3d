@@ -15,7 +15,7 @@ export function useShipping() {
     try {
       const token = localStorage.getItem("token");
 
-      const res = await fetch(`${API_URL}/api/shipping/quote`, {
+      const res = await fetch(`${API_URL}/shipping/quote`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
