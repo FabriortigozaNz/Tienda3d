@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import Navbar from './componentss/navbar';
-import { BrowserRouter, Routes, Route, useLocation, Router } from 'react-router-dom';
+import { Routes, Route, useLocation, } from 'react-router-dom';
 import Home from './pages/home';
 import Login from './pages/login';
 import Productos from './pages/productos';
@@ -39,6 +39,7 @@ useEffect(() => {
   return (
      <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
+        
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<SignUp />} />
@@ -62,7 +63,7 @@ function App() {
   const [mostrarCarrito, setMostrarCarrito] = useState(false);
 
   return (
-    <BrowserRouter>
+    
       <AuthProvider>  {/* ✅ El provider envuelve toda la app */}
         <CarritoSlide
           abierto={mostrarCarrito}
@@ -72,7 +73,7 @@ function App() {
         <AppRoutes />
         <ToastContainer position="top-right" autoClose={2000} />
       </AuthProvider>
-    </BrowserRouter>
+    
   );
 }
 

@@ -6,7 +6,6 @@ import "./addproduct.css";
 
 const AddProduct = () => {
   const { token } = useAuth();
-  const navigate = useNavigate();
 
   const [name, setName] = useState("");
   const [price, setPrice] = useState(0);
@@ -92,7 +91,7 @@ const AddProduct = () => {
           // Si es un error general (ej: error 500)
           setErrors([data.message || "Error al crear producto."]);
         }
-      }
+      }navigate("/Dashboard");
     } catch (error) {
       setErrors(["No se pudo conectar con el servidor. Intente más tarde."]);
     }
