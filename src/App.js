@@ -58,20 +58,10 @@ useEffect(() => {
 }
 
 function App() {
-  const [mostrarCarrito, setMostrarCarrito] = useState(false);
-
   return (
-    
-      <AuthProvider>  {/* ✅ El provider envuelve toda la app */}
-        <CarritoSlide
-          abierto={mostrarCarrito}
-          cerrar={() => setMostrarCarrito(false)}
-        />
-        <Navbar abrirCarrito={() => setMostrarCarrito(true)} />
-        <AppRoutes />
-        <ToastContainer position="top-right" autoClose={2000} />
-      </AuthProvider>
-    
+    <AuthProvider>
+      <h1>TEST TIENDA 3D</h1>
+    </AuthProvider>
   );
 }
 
