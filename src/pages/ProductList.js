@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react"
 import { useAuth } from "../pages/AuthContext"
 import EditProduct from "../pages/editProduct"
-import DeleteProductModal from "../pages/DeleteProductModal" // 🌟 Importamos tu nuevo modal
+import DeleteProductModal from "../pages/DeleteProductModal" 
+import { API_URL } from "../config";
 
 const ProductList = () => {
   const { token } = useAuth();
   const [products, setProducts] = useState([]);
   const [editingProduct, setEditingProduct] = useState(null);
-  const [productToDelete, setProductToDelete] = useState(null); // 🌟 Estado para el modal de eliminar
+  const [productToDelete, setProductToDelete] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -17,7 +18,7 @@ const ProductList = () => {
 
   const fetchProducts = async () => {
     try {
-      const response = await fetch("http://localhost:3000/api/products");
+      const response = await fetch(`${API_URL}/api/products`,)
 
       if (!response.ok) {
         throw new Error(`Error HTTP: ${response.status}`);
@@ -50,7 +51,7 @@ const ProductList = () => {
     }
   };
 
-  // 🌟 Esta función se ejecuta cuando el modal elimina el producto con éxito de la API
+  // Esta función se ejecuta cuando el modal elimina el producto con éxito de la API
   const handleSuccessDelete = (deletedId) => {
     setProducts(prevProducts => prevProducts.filter(p => p._id !== deletedId));
     setProductToDelete(null); // Cierra el modal automáticamente
@@ -97,7 +98,7 @@ const ProductList = () => {
               <p>Categoría: {product.category}</p>
               <div className="product-actions">
                 <button onClick={() => setEditingProduct(product)}>Editar</button>
-                {/* 🌟 Ahora el botón solo guarda el producto en el estado para abrir el modal */}
+                {/*  Ahora el botón solo guarda el producto en el estado para abrir el modal */}
                 <button onClick={() => setProductToDelete(product)}>Eliminar</button>
               </div>
             </div>
@@ -105,7 +106,7 @@ const ProductList = () => {
         </div>
       )}
 
-      {/* 🌟 RENDERIZAMOS TU MODAL NUEVO ACÁ ABAJO */}
+      {/*  RENDERIZAMOS TU MODAL NUEVO ACÁ ABAJO */}
       {productToDelete && (
         <DeleteProductModal 
           product={productToDelete} 

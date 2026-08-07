@@ -8,8 +8,6 @@ const CheckoutPayment = () => {
   const location = useLocation();
   const { orderId } = location.state || {};
 
-  console.log("API_URL:", API_URL);
-
   useEffect(() => {
     // 🔧 En desarrollo, React StrictMode monta/desmonta/remonta una vez y
     // duplica este efecto (por eso veías dos "Preferencia creada" en el log).
@@ -59,7 +57,7 @@ const CheckoutPayment = () => {
     return () => {
       cancelado = true;
     };
-  }, [orderId, API_URL]);
+  }, [orderId]);
 
   return (
     <div className="payment-container">

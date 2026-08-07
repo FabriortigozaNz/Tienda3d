@@ -27,6 +27,11 @@ function Productos() {
         setLoading(false);
       });
   }, []);
+  
+   if (loading) {
+    return <p>Cargando productos...</p>;
+  }
+
 
   return (
     <motion.div 
