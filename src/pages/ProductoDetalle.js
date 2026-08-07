@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
 import { motion } from 'framer-motion';
 import { Minus, Plus, ShoppingCart, ArrowLeft } from 'lucide-react';
+import { API_URL } from "../config";
 import './ProductoDetalle.css';
 
 
@@ -47,7 +48,7 @@ function ProductoDetalle() {
         setCantidad(1);
         
 
-        const rel = await fetch(`http://localhost:3000/api/products?category=${data.data.category}`);
+        const rel = await fetch(`${API_URL}/api/products?category=${data.data.category}`);
         const relData = await rel.json();
         setProductosRelacionados(relData.data.filter((p) => p._id !== id));
       } catch (e) {
