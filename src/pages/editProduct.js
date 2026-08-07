@@ -39,7 +39,7 @@ const EditProduct = ({ product, onSuccess }) => { // Recibir producto como prop
     if (newImage) formData.append("imagen", newImage)
 
     try {
-      const response = await fetch(`${API_URL}/products/${product._id}`, {
+      const response = await fetch(`${API_URL}/products/${product._id}`,  {
         method: "PATCH",
         headers: {
           authorization: `Bearer ${token}`,

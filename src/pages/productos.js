@@ -1,7 +1,8 @@
 import ProductoCard from '../componentss/ProductoCard';
 import { useState, useEffect } from "react";
 import { motion } from 'framer-motion';
-import { Layers, Filter } from 'lucide-react';
+import { Layers,} from 'lucide-react';
+import { API_URL } from "../config";
 import './productos.css';
 
 function Productos() {
@@ -10,7 +11,7 @@ function Productos() {
 
   useEffect(() => {
     const token = localStorage.getItem("token");
-    fetch(`http://localhost:3000/api/products`, {
+    fetch(`${API_URL}/api/products`, {
       headers: { 'Authorization': `Bearer ${token}` }
     })
       .then((res) => {

@@ -4,6 +4,8 @@ import './home.css';
 import { motion } from 'framer-motion';
 import { useState, useEffect } from "react";
 import { Zap, Award, Truck, Palette, ArrowRight, Layers, Coffee, Cpu } from 'lucide-react';
+import { API_URL } from "../config";
+
 
 
 const categories = [
@@ -114,7 +116,7 @@ function Home() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-  fetch('http://localhost:3000/api/products')
+  fetch(`${API_URL}/api/products`)
     .then((res) => {
       if (!res.ok) throw new Error('Error al obtener productos');
       return res.json();
@@ -284,10 +286,12 @@ function Home() {
               <Link to="/productos">Menaje</Link>
             </div>
             <div className="footer-col">
-              <h4>Información</h4>
-              <a href="#">Materiales</a>
-              <a href="#">Envíos</a>
-              <a href="#">Garantía</a>
+            import { Link } from "react-router-dom";
+
+            <h4>Información</h4>
+            <Link to="/materiales">Materiales</Link>
+            <Link to="/envios">Envíos</Link>
+            <Link to="/garantia">Garantía</Link>
             </div>
             <div className="footer-col">
               <h4>Contacto</h4>

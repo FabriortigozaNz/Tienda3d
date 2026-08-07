@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react"
 import EditProduct from "./EditProduct"
 import DeleteProductModal from "./DeleteProductModal"
+import { API_URL } from "../config";
 
 const AdminProducts = () => {
   const [products, setProducts] = useState([]) 
@@ -9,7 +10,7 @@ const AdminProducts = () => {
 
   // Traer tus productos de la API al cargar la página
   useEffect(() => {
-    fetch("http://localhost:3000/api/products")
+    fetch(`${API_URL}/api/products`)
       .then(res => res.json())
       .then(data => setProducts(data.data || data))
       .catch(err => console.error(err))

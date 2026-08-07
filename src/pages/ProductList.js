@@ -56,7 +56,9 @@ const ProductList = () => {
     setProductToDelete(null); // Cierra el modal automáticamente
   };
 
-  if (loading) return <div>Cargando productos...</div>;
+  if (loading) {
+  return <p>Cargando productos...</p>;
+}
 
   if (editingProduct) {
     return (

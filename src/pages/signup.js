@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import {  useAuth} from "../pages/AuthContext";
+import { API_URL } from "../config";
 
 
 const SignUp = () => {
@@ -63,7 +64,7 @@ const SignUp = () => {
     }
 
     try {
-      const response = await fetch( "http://localhost:3000/api/auth/register", {
+      const response = await fetch(`${API_URL}/api/auth/register`, {
         method: "POST",
         body: JSON.stringify(newDataUser),
         headers: { "Content-Type": "application/json" }

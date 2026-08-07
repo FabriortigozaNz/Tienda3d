@@ -1,7 +1,6 @@
 // src/hooks/useShipping.js
 import { useState, useCallback } from "react";
-
-const API_URL = process.env.REACT_APP_API_URL || "http://localhost:3000";
+import { API_URL } from "../config";
 
 export function useShipping() {
   const [rates, setRates]         = useState([]);
@@ -16,7 +15,7 @@ export function useShipping() {
     try {
       const token = localStorage.getItem("token");
 
-      const res = await fetch("http://localhost:3000/api/shipping/quote", {
+      const res = await fetch(`${API_URL}/api/shipping/quote`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

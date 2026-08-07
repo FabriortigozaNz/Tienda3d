@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { useAuth } from "../pages/AuthContext"
+import { API_URL } from "../config";
 
 const DeleteProductModal = ({ product, onClose, onSuccess }) => {
   const { token } = useAuth()
@@ -11,7 +12,7 @@ const DeleteProductModal = ({ product, onClose, onSuccess }) => {
     setError("")
 
     try {
-      const response = await fetch(`http://localhost:3000/api/products/${product._id}`, {
+      const response = await fetch(`${API_URL}/api/products/${product._id}`, {
         method: "DELETE",
         headers: {
           authorization: `Bearer ${token}`,

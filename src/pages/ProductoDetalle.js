@@ -40,7 +40,7 @@ function ProductoDetalle() {
   useEffect(() => {
     const cargar = async () => {
       try {
-        const res = await fetch(`http://localhost:3000/api/products/${id}`);
+        const res = await fetch(`${API_URL}/api/products/${id}`);
         if (!res.ok) throw new Error();
         const data = await res.json();
         setProducto(data.data);
