@@ -38,24 +38,22 @@ useEffect(() => {
 
   return (
      <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
-        
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<SignUp />} />
-        <Route path="/productos" element={<Productos />} />
-        <Route path="/productos/:id" element={<ProductoDetalle />} />
-         <Route path="/Dashboard" element={<Dashboard />} />
-         <Route path="/checkout" element={<Checkout/>} />
-         <Route path="/checkout/email" element={<CheckoutEmail />} />
-         <Route path="/checkoutShipping" element={<CheckoutShipping />} />
-         <Route path="/checkout/payment" element={<CheckoutPayment />} />
-          <Route path="/payment-success" element={<PaymentSuccess />} />
-        <Route path="/payment-failure" element={<PaymentFailure />} />
-        <Route path="/payment-pending" element={<PaymentPending />} />
-        
-      </Routes>
-    </AnimatePresence>
+    <Routes location={location} key={location.pathname}>
+      <Route path="/" element={<Home />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/signup" element={<SignUp />} />
+      <Route path="/productos" element={<Productos />} />
+      <Route path="/productos/:id" element={<ProductoDetalle />} />
+      <Route path="/Dashboard" element={<Dashboard />} />
+      <Route path="/checkout" element={<Checkout />} />
+      <Route path="/checkout/email" element={<CheckoutEmail />} />
+      <Route path="/checkoutShipping" element={<CheckoutShipping />} />
+      <Route path="/checkout/payment" element={<CheckoutPayment />} />
+      <Route path="/payment-success" element={<PaymentSuccess />} />
+      <Route path="/payment-failure" element={<PaymentFailure />} />
+      <Route path="/payment-pending" element={<PaymentPending />} />
+    </Routes>
+  </AnimatePresence>
   );
 }
 
