@@ -286,7 +286,6 @@ function Home() {
               <Link to="/productos">Menaje</Link>
             </div>
             <div className="footer-col">
-            import { Link } from "react-router-dom";
 
             <h4>Información</h4>
             <Link to="/materiales">Materiales</Link>

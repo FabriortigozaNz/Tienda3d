@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
+import React, { useState } from 'react';
 import Navbar from './componentss/navbar';
-import { Routes, Route, useLocation, } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Home from './pages/home';
 import Login from './pages/login';
 import Productos from './pages/productos';
@@ -11,34 +11,32 @@ import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import SignUp from './pages/signup.js';
 import './style/responsive.css';
-import { AnimatePresence } from 'framer-motion';
 import { useEffect } from 'react';
 import { AuthProvider } from './pages/AuthContext.js';
 import CheckoutEmail from './pages/checkoutEmail';
 import Checkout from './pages/checkout';
 import CheckoutShipping from './pages/checkoutShipping.js';
 import CheckoutPayment from './pages/checkoutPayment.js';
-import PaymentSuccess from "./pages/PaymentSuccess";
-import PaymentFailure from "./pages/PaymentFailure";
-import PaymentPending from "./pages/PaymentPending";
-
+import PaymentSuccess from './pages/PaymentSuccess';
+import PaymentFailure from './pages/PaymentFailure';
+import PaymentPending from './pages/PaymentPending';
 
 
 function AppRoutes() {
   const location = useLocation();
 
-useEffect(() => {
+  useEffect(() => {
     document.body.classList.add('motion-disable-scroll');
+
     const timer = setTimeout(() => {
       document.body.classList.remove('motion-disable-scroll');
-    }, 500); // mismo tiempo que la transición
+    }, 500);
 
     return () => clearTimeout(timer);
   }, [location]);
 
   return (
-     <AnimatePresence mode="wait">
-    <Routes location={location} key={location.pathname}>
+    <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<SignUp />} />
@@ -53,17 +51,32 @@ useEffect(() => {
       <Route path="/payment-failure" element={<PaymentFailure />} />
       <Route path="/payment-pending" element={<PaymentPending />} />
     </Routes>
-  </AnimatePresence>
   );
 }
 
+
 function App() {
+  const [mostrarCarrito, setMostrarCarrito] = useState(false);
+
   return (
     <AuthProvider>
-      <h1>TEST TIENDA 3D</h1>
+      <CarritoSlide
+        abierto={mostrarCarrito}
+        cerrar={() => setMostrarCarrito(false)}
+      />
+
+      <Navbar
+        abrirCarrito={() => setMostrarCarrito(true)}
+      />
+
+      <AppRoutes />
+
+      <ToastContainer
+        position="top-right"
+        autoClose={2000}
+      />
     </AuthProvider>
   );
 }
-
 
 export default App;
